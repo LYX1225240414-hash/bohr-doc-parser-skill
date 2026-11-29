@@ -113,6 +113,18 @@ python3 /skills/weekly-skill/resources/pdf_parser.py \
 ### 第 7 步：交付与复核
 写出 `/app/output/result.json` 与全部产物，按 `resources/arm_contract.md` 逐项确认：`case_id` 已回填、`output_contract` 字段齐全、`evidence_map` 每条有原文短引和真实锚点、`verification` 每项有计数、`uncertainties` 与 `change_log` 如实填写；ARM v1.1 七个产物齐全且指向本次真实运行；`arm_manifest.json` 的 `expected_outputs` / `execution.artifacts` 路径相对 `/app/output`，逐条 `test -e` 必须为真（不得写 `outputs/...`）。最终答复只做简要说明，详细证据留在产物中。
 
+### 第 8 步：交付前自检（必跑，最后一步）
+
+全部产物写完后**再跑一次自检**，逐项核对：合同字段是否齐全、case_id 是否与输入一致、status 是否与实际内容相符（有未解决项却写 success 会被判失真）、result.json 里引用的 `/app/output` 文件是否真的写出、计数分子有没有大于分母、条目锚点是否齐。
+
+```bash
+python3 /skills/weekly-skill/resources/scripts/selfcheck.py \
+  --result /app/output/result.json --contract /input/case.json --out /app/output
+cat /app/output/self_audit.md
+```
+
+`self_audit.json` 的 `ready=false` 时必须处理：**fail 项逐个修**（缺合同字段、case_id 不符、status 谎报、引用的文件不存在、分子>分母），**warn 项逐条判断**（锚点缺失的条目要么补位置字段、要么移入 uncertainties）。修完重跑，直到 `ready=true`；确实无法处理的，要在 uncertainties 里写明原因。这份自检报告本身就是可核验记录，随产物一并保留。
+
 ## 异常处理
 
 | 情况 | 处理 |
