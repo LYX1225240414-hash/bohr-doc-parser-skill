@@ -1,5 +1,5 @@
 name: literature-pdf-parser
-version: 1.2.2
+version: 1.3.0
 entrypoint: ../SKILL.md
 bundle_root: ..
 description: >
@@ -71,3 +71,4 @@ runtime:
 
 changelog:
   - "1.2.1: --out 兼容目录或文件名；抽取链与 ARM 产物不变。"
+  - "1.3.0: 新增 resources/scripts/selfcheck.py 交付前自检，核对 blocks/tables/formulas 的锚点覆盖与 parsed_text.md 等交付文件是否真实写出。"
