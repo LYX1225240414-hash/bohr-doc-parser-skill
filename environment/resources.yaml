@@ -1,11 +1,11 @@
 name: literature-pdf-parser
-version: 1.3.0
+version: 1.4.0
 entrypoint: ../SKILL.md
 bundle_root: ..
 description: >
   科研 PDF 文献解析 Skill 的资源清单。执行内核为 resources/pdf_parser.py，
   负责逐页提取正文/题注/脚注/表格/公式与章节结构、按块左边缘聚类校正多栏阅读顺序、
-  合并段落折行、识别跨页 running head 与页码并排除、还原表头行与参考文献条目，
+  合并段落折行并按标点补回拼接空格、识别跨页 running head 与页码并排除、按编号建多级章节树、还原窄间距与跨页续表、单列图表题注，
   为每段结论绑定页码与区块锚点并做真实短引回查，同时产出 ARM v1.1 复核产物。
 
 resources:
